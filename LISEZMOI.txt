@@ -1,0 +1,54 @@
+FILE ORGANIZER - v4.0.1
+=======================
+
+Tri de fichiers par raccourcis clavier globaux (Alt+1 a Alt+=, Ctrl+Alt pour copier)
+et glisser-deposer vers 12 dossiers cibles. Compatible Explorateur Windows,
+Directory Opus et visionneuses d'images (XnView MP, Photos...).
+
+DEMARRAGE
+---------
+1. Double-cliquer BUILD.bat (la 1re fois : telechargement de Python portable
+   et des dependances dans _env, quelques minutes).
+2. Lancer l'application avec LANCER.bat (ou APP\FILE_ORGANIZER.exe).
+3. Optionnel : CREER_RACCOURCI_BUREAU.bat.
+
+MISE A JOUR
+-----------
+Glisser le zip de la nouvelle version sur DEPOSER_LE_ZIP_ICI.bat.
+Les sources sont remplacees, l'application est recompilee, APP\DATA n'est pas touche.
+
+DONNEES (ne jamais supprimer)
+-----------------------------
+APP\DATA\config.json        cibles et options
+APP\DATA\historique.json    50 dernieres operations
+APP\DATA\BACKUP\            sauvegarde automatique a chaque lancement (10 dernieres)
+APP\DATA\LOGS\              journal complet + erreurs.log
+
+Guide complet : AIDE.md
+
+HISTORIQUE
+----------
+4.0.1 (06/11/2026)
+- BUILD : ajout automatique de tkinter (Tcl/Tk) au Python portable, absent du paquet NuGet
+  (extraction du tcltk.msi officiel de python.org dans _env, rien d'installe dans Windows).
+
+4.0.0 (06/11/2026)
+- Nouvelle structure de livraison : Python portable dans _env, exe en dossier dans APP,
+  mise a jour par depot du zip, aucune ecriture hors du dossier du projet.
+- Donnees deplacees dans APP\DATA (config, historique, logs). Migration automatique
+  depuis l'ancien emplacement (copie, l'ancien fichier n'est pas supprime).
+- Sauvegarde automatique de la config et de l'historique au lancement (10 dernieres).
+- Journal d'erreurs DATA\LOGS\erreurs.log avec message clair a l'utilisateur.
+- Icone integree a l'exe et a la fenetre (assets\app.ico).
+- Dependances figees ; pynput et Pillow retires (inutilises).
+- Compilation fichier unique (BUILD_ONEFILE) abandonnee.
+
+3.20.1 (06/11/2026)
+- Correction de l'import d'une configuration JSON (numeros de cibles).
+- Export / import incluent "Toujours au premier plan" et le chemin de dopusrt.exe.
+
+3.20.0
+- Compatibilite Directory Opus (dopusrt.exe), lecture du presse-papiers via win32clipboard.
+- Securite : blocage si DOpus renvoie un dossier seul (aucune selection).
+- Historique persistant, Alt+H ouvre / ferme l'historique.
+- Icone personnalisee.
